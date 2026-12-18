@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101110">
+    <meta name="description" content="Buat palet warna harmonis, cek kontras, dan rancang CSS gradient.">
+    <title>Color Palette &amp; Gradient Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Color Studio, beranda">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>color<span class="brand-light">studio</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="topbar-caption">RUANG KREATIF WARNA</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> COLOR TOOLS / 01</p>
+            <h1>Warna yang pas,<br><span>dimulai di sini.</span></h1>
+            <p class="intro-text">Racik palet, eksplorasi gradient, dan pastikan warnamu tetap nyaman dilihat.</p>
+          </div>
+          <div class="intro-decoration" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span>
+            <span class="decoration-label">COLOR<br>IS A FEELING</span>
+          </div>
+        </section>
+
+        <nav class="tabs" aria-label="Studio">
+          <button class="tab-button is-active" type="button" data-view="palette" aria-selected="true">
+            <span class="tab-number">01</span> Palet warna
+          </button>
+          <button class="tab-button" type="button" data-view="gradient" aria-selected="false">
+            <span class="tab-number">02</span> Gradient studio
+          </button>
+          <span class="tab-rule"></span>
+          <span class="keyboard-hint"><kbd>SPACE</kbd> generate</span>
+        </nav>
+
+        <section class="view-panel" id="palette-view" aria-labelledby="palette-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 — PALETTE GENERATOR</p>
+              <h2 id="palette-heading">Temukan kombinasi barumu.</h2>
+            </div>
+            <p class="section-note">Kunci warna yang ingin kamu pertahankan,<br>lalu biarkan inspirasi mengalir.</p>
+          </div>
+
+          <div class="toolbar">
+            <label class="select-wrap">
+              <span class="control-label">HARMONI</span>
+              <select id="harmony-select" aria-label="Pilih skema harmoni warna">
+                <option value="random">Random</option>
+                <option value="monochromatic">Monochromatic</option>
+                <option value="analogous">Analogous</option>
+                <option value="complementary">Complementary</option>
+                <option value="triadic">Triadic</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+            <div class="toolbar-actions">
+              <button class="button button-secondary" id="save-palette" type="button">
+                <span class="button-icon" aria-hidden="true">＋</span> Simpan palet
+              </button>
+              <button class="button button-primary" id="generate-palette" type="button">
+                Generate <span class="button-icon arrow-icon" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="palette-grid" id="palette-grid" aria-live="polite"></div>
+          <div class="palette-footnote">
+            <span class="footnote-mark" aria-hidden="true">✳</span>
+            <span>Warna terkunci tetap di tempatnya saat kamu generate.</span>
+            <span class="footnote-spacer"></span>
+            <span class="footnote-count">5 COLORS <span>·</span> READY TO USE</span>
+          </div>
+
+          <section class="favorites-section" aria-labelledby="favorites-heading">
+            <div class="subsection-heading">
+              <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h3 id="favorites-heading">Palet tersimpan <span id="favorite-count">0</span></h3>
+              </div>
+              <p class="section-note">Disimpan secara lokal di perangkatmu.</p>
+            </div>
+            <div class="favorites-list" id="favorites-list"></div>
+            <p class="empty-state" id="empty-favorites">Belum ada palet tersimpan. Simpan kombinasi favoritmu untuk menemukannya lagi.</p>
+          </section>
+        </section>
+
+        <section class="view-panel gradient-view" id="gradient-view" aria-labelledby="gradient-heading" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 — GRADIENT STUDIO</p>
+              <h2 id="gradient-heading">Beri warna sedikit gerak.</h2>
+            </div>
+            <p class="section-note">Semua warna dari paletmu,<br>jadi gradient yang siap dipakai.</p>
+          </div>
+          <div class="gradient-layout">
+            <div class="gradient-preview-wrap">
+              <div class="gradient-preview" id="gradient-preview" role="img" aria-label="Pratinjau gradient warna"></div>
+              <div class="preview-caption"><span><i class="status-dot"></i> LIVE PREVIEW</span><span id="preview-type">LINEAR GRADIENT</span></div>
+            </div>
+            <div class="gradient-controls">
+              <div class="control-group">
+                <span class="control-label">TIPE GRADIENT</span>
+                <div class="segmented-control" role="group" aria-label="Tipe gradient">
+                  <button type="button" class="segment-button is-active" data-gradient-type="linear" aria-pressed="true">Linear</button>
+                  <button type="button" class="segment-button" data-gradient-type="radial" aria-pressed="false">Radial</button>
+                </div>
+              </div>
+              <div class="control-group angle-control">
+                <div class="range-heading">
+                  <label class="control-label" for="gradient-angle">SUDUT</label>
+                  <output id="angle-value" for="gradient-angle">90°</output>
+                </div>
+                <input id="gradient-angle" type="range" min="0" max="360" value="90" aria-label="Sudut gradient">
+                <div class="range-labels"><span>0°</span><span>180°</span><span>360°</span></div>
+              </div>
+              <div class="gradient-stops">
+                <span class="control-label">COLOR STOPS <span id="stop-count">05</span></span>
+                <div class="stop-swatches" id="stop-swatches"></div>
+              </div>
+              <div class="css-output">
+                <span class="control-label">CSS SNIPPET</span>
+                <code id="css-code"></code>
+              </div>
+              <button class="button button-primary copy-css-button" id="copy-css" type="button">
+                Salin CSS <span class="button-icon" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="gradient-tip"><span aria-hidden="true">✳</span> Tip: klik HEX di palet untuk menyalin kode warna satu per satu.</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>COLOR STUDIO <span class="footer-dot">·</span> MADE FOR THE LOVE OF COLOR</span>
+        <span>DESIGNED TO INSPIRE <span class="footer-heart">♥</span></span>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
