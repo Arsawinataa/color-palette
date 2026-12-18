@@ -72,6 +72,8 @@
               <span class="select-chevron" aria-hidden="true">⌄</span>
             </label>
             <div class="toolbar-actions">
+              <button class="button button-secondary history-button" id="undo-palette" type="button" aria-label="Urungkan perubahan" disabled>↶</button>
+              <button class="button button-secondary history-button" id="redo-palette" type="button" aria-label="Ulangi perubahan" disabled>↷</button>
               <button class="button button-secondary" id="save-palette" type="button">
                 <span class="button-icon" aria-hidden="true">＋</span> Simpan palet
               </button>
@@ -79,6 +81,21 @@
                 Generate <span class="button-icon arrow-icon" aria-hidden="true">↗</span>
               </button>
             </div>
+          </div>
+
+          <div class="generation-options">
+            <label class="option-slider">
+              <span class="option-label"><span>Saturasi</span><output id="saturation-value" for="saturation-range">65%</output></span>
+              <input id="saturation-range" type="range" min="0" max="100" value="65" aria-label="Saturasi warna hasil generate">
+            </label>
+            <label class="option-slider">
+              <span class="option-label"><span>Kecerahan</span><output id="brightness-value" for="brightness-range">55%</output></span>
+              <input id="brightness-range" type="range" min="20" max="80" value="55" aria-label="Kecerahan warna hasil generate">
+            </label>
+            <label class="upload-button button button-secondary" for="image-upload">
+              <span aria-hidden="true">↥</span> Ambil dari gambar
+              <input id="image-upload" type="file" accept="image/*">
+            </label>
           </div>
 
           <div class="palette-grid" id="palette-grid" aria-live="polite"></div>
@@ -97,8 +114,81 @@
               </div>
               <p class="section-note">Disimpan secara lokal di perangkatmu.</p>
             </div>
+            <div class="favorite-tools">
+              <label class="favorite-name-input">
+                <span class="control-label">NAMA PALET</span>
+                <input id="favorite-name" type="text" maxlength="40" placeholder="Contoh: Brand musim panas">
+              </label>
+              <label class="favorite-category-select">
+                <span class="control-label">KATEGORI</span>
+                <select id="favorite-category" aria-label="Kategori palet baru">
+                  <option value="Umum">Umum</option>
+                  <option value="UI">UI</option>
+                  <option value="Brand">Brand</option>
+                  <option value="Alam">Alam</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </label>
+              <label class="favorite-search">
+                <span class="control-label">CARI</span>
+                <input id="favorite-search" type="search" placeholder="Cari nama palet…">
+              </label>
+              <label class="favorite-filter">
+                <span class="control-label">FILTER</span>
+                <select id="favorite-filter" aria-label="Filter kategori palet">
+                  <option value="all">Semua kategori</option>
+                  <option value="Umum">Umum</option>
+                  <option value="UI">UI</option>
+                  <option value="Brand">Brand</option>
+                  <option value="Alam">Alam</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </label>
+            </div>
             <div class="favorites-list" id="favorites-list"></div>
             <p class="empty-state" id="empty-favorites">Belum ada palet tersimpan. Simpan kombinasi favoritmu untuk menemukannya lagi.</p>
+          </section>
+
+          <section class="contrast-checker" aria-labelledby="contrast-heading">
+            <div class="subsection-heading">
+              <div>
+                <p class="eyebrow">ACCESSIBILITY CHECK</p>
+                <h3 id="contrast-heading">Uji kontras teks &amp; latar.</h3>
+              </div>
+              <p class="section-note">Pilih pasangan warna, lalu cek kelayakan WCAG.</p>
+            </div>
+            <div class="contrast-tool">
+              <label>
+                <span class="control-label">TEKS</span>
+                <select id="contrast-foreground" aria-label="Warna teks untuk cek kontras"></select>
+              </label>
+              <label>
+                <span class="control-label">LATAR</span>
+                <select id="contrast-background" aria-label="Warna latar untuk cek kontras"></select>
+              </label>
+              <label class="text-size-toggle">
+                <input id="large-text-check" type="checkbox">
+                <span>Teks besar (≥ 18pt)</span>
+              </label>
+              <div class="contrast-result" id="contrast-result" aria-live="polite"></div>
+              <div class="contrast-sample-box" id="contrast-sample-box">
+                <span>Contoh tampilan teks</span>
+                <strong>Ag — Color Studio</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="vision-section" aria-label="Simulasi penglihatan warna">
+            <label class="vision-select">
+              <span class="control-label">SIMULASI BUTA WARNA</span>
+              <select id="vision-simulation" aria-label="Pilih simulasi buta warna">
+                <option value="none">Nonaktif</option>
+                <option value="protanopia">Protanopia (merah)</option>
+                <option value="deuteranopia">Deuteranopia (hijau)</option>
+                <option value="tritanopia">Tritanopia (biru)</option>
+              </select>
+            </label>
+            <p>Simulasi visual untuk membantu mengecek perbedaan warna. Selalu sertakan label atau pola, jangan mengandalkan warna saja.</p>
           </section>
         </section>
 
@@ -154,5 +244,10 @@
       </footer>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <svg class="vision-filters" aria-hidden="true" focusable="false">
+      <filter id="vision-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+      <filter id="vision-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+      <filter id="vision-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+    </svg>
   </body>
 </html>
