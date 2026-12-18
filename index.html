@@ -61,13 +61,23 @@
 
           <div class="toolbar">
             <label class="select-wrap">
-              <span class="control-label">HARMONI</span>
-              <select id="harmony-select" aria-label="Pilih skema harmoni warna">
+              <span class="control-label">SKEMA WARNA</span>
+              <select id="harmony-select" aria-label="Pilih skema warna">
                 <option value="random">Random</option>
-                <option value="monochromatic">Monochromatic</option>
-                <option value="analogous">Analogous</option>
-                <option value="complementary">Complementary</option>
-                <option value="triadic">Triadic</option>
+                <optgroup label="Harmoni">
+                  <option value="monochromatic">Monochromatic</option>
+                  <option value="analogous">Analogous</option>
+                  <option value="complementary">Complementary</option>
+                  <option value="split-complementary">Split-complementary</option>
+                  <option value="triadic">Triadic</option>
+                  <option value="square">Square</option>
+                  <option value="tetradic">Tetradic</option>
+                  <option value="compound">Compound</option>
+                </optgroup>
+                <optgroup label="Gaya palet">
+                  <option value="achromatic">Achromatic</option>
+                  <option value="pastel">Pastel</option>
+                </optgroup>
               </select>
               <span class="select-chevron" aria-hidden="true">⌄</span>
             </label>

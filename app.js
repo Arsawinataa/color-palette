@@ -219,7 +219,12 @@
       monochromatic: [0, 0, 0, 0, 0],
       analogous: [-40, -20, 0, 20, 40],
       complementary: [-12, 0, 12, 168, 192],
-      triadic: [-8, 8, 112, 128, 232]
+      "split-complementary": [-30, 0, 30, 150, 210],
+      triadic: [-8, 8, 112, 128, 232],
+      square: [0, 0, 90, 180, 270],
+      tetradic: [0, 60, 180, 240, 60],
+      compound: [-30, -15, 0, 165, 195],
+      pastel: [-40, -20, 0, 20, 40]
     };
     const lightness = [-0.18, -0.09, 0, 0.09, 0.18];
 
@@ -233,6 +238,13 @@
       } else if (harmony === "monochromatic") {
         const shift = lightness[index] * 1.15;
         color.hex = hslToHex(baseHue, saturation, Math.max(0.15, Math.min(0.85, brightness + shift)));
+      } else if (harmony === "achromatic") {
+        color.hex = hslToHex(baseHue, 0, Math.max(0.12, Math.min(0.88, brightness + lightness[index])));
+      } else if (harmony === "pastel") {
+        const pastelSaturation = Math.max(0, Math.min(0.7, saturation * 0.75));
+        const pastelBrightness = Math.max(0.68, Math.min(0.86, 0.68 + brightness * 0.25));
+        const adjustedSaturation = Math.max(0, Math.min(0.75, pastelSaturation + ((index % 2) ? -0.035 : 0.035)));
+        color.hex = hslToHex(baseHue + offsets[harmony][index], adjustedSaturation, Math.max(0.66, Math.min(0.9, pastelBrightness + lightness[index] * 0.25)));
       } else {
         const adjustedSaturation = Math.max(0, Math.min(1, saturation + ((index % 2) ? -0.06 : 0.04)));
         color.hex = hslToHex(baseHue + offsets[harmony][index], adjustedSaturation, Math.max(0.15, Math.min(0.85, brightness + lightness[index])));

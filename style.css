@@ -227,11 +227,15 @@ input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
 
 @media (max-width: 900px) {
   .app-shell { width: calc(100% - 48px); }
-  .palette-grid { gap: 8px; }
+  .palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .color-swatch { height: 170px; }
   .color-details { padding: 12px 9px 10px; }
   .hex-button { font-size: 12px; }
   .contrast-line { align-items: flex-start; flex-direction: column; gap: 5px; }
   .contrast-copy { white-space: normal; }
+  .contrast-tool { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .text-size-toggle { padding-bottom: 0; }
+  .contrast-sample-box { grid-column: 1 / -1; }
   .gradient-layout { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .9fr); gap: 15px; }
   .gradient-controls { padding: 16px; }
 }
@@ -257,9 +261,9 @@ input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px s
   .toolbar { align-items: stretch; flex-wrap: wrap; padding: 10px; }
   .select-wrap { flex: 1; justify-content: space-between; }
   .select-wrap select { min-width: 0; flex: 1; max-width: 190px; }
-  .toolbar-actions { width: 100%; }
-  .toolbar-actions .button { flex: 1; }
-  .toolbar-actions .history-button { flex: 0 0 38px; }
+  .toolbar-actions { width: 100%; display: grid; grid-template-columns: 32px 32px minmax(0, 1fr) minmax(0, 1fr); gap: 5px; }
+  .toolbar-actions .button { min-width: 0; padding-right: 6px; padding-left: 6px; gap: 5px; font-size: 10px; white-space: nowrap; }
+  .toolbar-actions .history-button { min-width: 0; padding-right: 4px; padding-left: 4px; }
   .generation-options { grid-template-columns: 1fr 1fr; gap: 12px; }
   .upload-button { grid-column: 1 / -1; }
   .palette-grid { grid-template-columns: 1fr; gap: 9px; }
